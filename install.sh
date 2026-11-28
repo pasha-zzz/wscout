@@ -3,7 +3,7 @@
 wsdir=/opt/warpscout
 wssh=warpscout.sh
 mkdir $wsdir
-downurl=$( curl -sS 'https://api.github.com/repos/vernette/warpscout/releases/latest' | grep -iF '"browser_download_url"' | grep -iF '_linux_arm64.' | sed 's/"[^"]*$//;s/^.*"//' )
+downurl=$( curl -sS 'https://api.github.com/repos/niklzz/warpscout-tg/releases/latest' | grep -iF '"browser_download_url"' | grep -iF '_linux_arm64.' | sed 's/"[^"]*$//;s/^.*"//' )
 curl -kL "$downurl" | tar -xz -C $wsdir
 echo '#!/bin/sh' >$wsdir/$wssh
 echo "$wsdir/warpscout register -fresh -gen-junk -a $wsdir/warpscout-account.json" >>$wsdir/$wssh
